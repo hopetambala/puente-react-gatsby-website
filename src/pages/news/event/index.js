@@ -8,6 +8,7 @@ import { useLocation } from "@reach/router";
 
 // Component Imports
 import Layout from "../../../components/layout";
+import GivebutterEmbed from "../../../components/GivebutterEmbed";
 
 // Style Imports
 import * as eventStyles from "./index.module.scss";
@@ -94,15 +95,10 @@ const EventPage = () => {
                   className={eventStyles.eventSection}
                 />
                 <div className={eventStyles.eventSection}>
-                  <iframe
+                  <GivebutterEmbed
                     title="event"
                     src={selectedEvent.givebutterLink}
                     className={eventStyles.eventForm}
-                    name="givebutter"
-                    frameborder="0"
-                    scrolling="no"
-                    seamless
-                    allowpaymentrequest
                   />
                 </div>
               </div>
