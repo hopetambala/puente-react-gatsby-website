@@ -19,9 +19,16 @@ content pulled from Contentful via GraphQL at build time, deployed to S3
   and `.cl-dlite-*` utility/component classes, imported globally in
   `src/styles/styles.scss`. See "Styling conventions" below.
 - **lottie-web** for the JSON animations in `src/animations/`.
-- **gatsby-plugin-i18n** for locale handling; **gatsby-plugin-mailchimp** for
-  the newsletter form in the footer; **@stripe/stripe-js** /
+- **gatsby-plugin-i18n** for locale handling; **@stripe/stripe-js** /
   **gatsby-source-stripe** for donation/checkout flows.
+- **Newsletter** (footer): a plain form POST to Mailchimp's embedded-form
+  endpoint (`/subscribe/post`), opening in a new tab. Don't go back to
+  `gatsby-plugin-mailchimp`: its JSONP endpoint (`/subscribe/post-json`)
+  returns 404 for this audience.
+- **Givebutter** donation embeds: always use `components/GivebutterEmbed`,
+  never a bare `<iframe name="givebutter">`. Givebutter's `widget.js` only
+  sizes iframes present at first page load, so a bare iframe reached through
+  a Gatsby `<Link>` stays 150px tall and clips the form.
 - No linter or formatter is configured. Match existing style in the file
   you're editing.
 

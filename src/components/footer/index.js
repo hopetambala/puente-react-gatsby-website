@@ -1,9 +1,8 @@
-import React, {useState} from 'react'
+import React from 'react'
 import {
   Link, useStaticQuery, graphql
 } from "gatsby"
 import Form from 'react-bootstrap/Form'
-import addToMailchimp from 'gatsby-plugin-mailchimp'
 
 // Component/Icon Imports
 import Logo from '../logo'
@@ -16,6 +15,14 @@ import { linkedin } from 'react-icons-kit/fa/linkedin'
 // Style Imports
 import '../../styles/styles.scss'
 import * as footerStyles from './index.module.scss'
+
+// Mailchimp's standard embedded-form endpoint for the Puente audience. The
+// JSONP endpoint (/subscribe/post-json) that gatsby-plugin-mailchimp called
+// now returns 404 for this audience, so sign-ups silently failed.
+const MAILCHIMP_ACTION =
+  'https://puente-dr.us18.list-manage.com/subscribe/post?u=a315d09ff9101146e276cb12a&id=af3190932c'
+// Hidden bot trap Mailchimp expects on embedded forms; real people leave it empty.
+const MAILCHIMP_HONEYPOT = 'b_a315d09ff9101146e276cb12a_af3190932c'
 
 const Footer = () => {
   const data = useStaticQuery(
@@ -35,31 +42,6 @@ const Footer = () => {
 
   const badges = data.contentfulFooter.badgetGallery;
   const badge = badges[badges.length - 1]
-  const [person,setPerson] = useState({
-    fName: '',
-    lName: '',
-    email: '', 
-    message: '',
-  })
-
-  const handleSubmit = () => {
-    const {
-      fName,
-      lName,
-      email,
-    } = person;
-
-    addToMailchimp(email,
-      {
-        FNAME: fName,
-        LNAME: lName,
-      })
-      .then(data => {
-        setPerson({ message: data.msg })
-      }
-    )
-  }
-
     return (
       <footer className={footerStyles.footer}>
         <div className={footerStyles.footerMain}>
@@ -163,51 +145,43 @@ const Footer = () => {
           </div>
           <div className={footerStyles.section}>
             <h1>Newsletter Sign-Up</h1>
-            <Form>
-              <Form.Group controlId="formBasicEmail">
-                <div className={footerStyles.newsletter}>
-                  <Form.Control
-                    size="sm"
-                    className={footerStyles.input}
-                    type="textarea"
-                    placeholder={"First Name"}
-                    onChange={(e) =>
-                      setPerson({ ...person, fName: e.target.value })
-                    }
-                  />
-                  <Form.Control
-                    size="sm"
-                    className={footerStyles.input}
-                    type="textarea"
-                    placeholder={"Last Name"}
-                    onChange={(e) =>
-                      setPerson({ ...person, lName: e.target.value })
-                    }
-                  />
-                  <Form.Control
-                    size="sm"
-                    className={footerStyles.input}
-                    type="email"
-                    placeholder={"Enter email..."}
-                    onChange={(e) =>
-                      setPerson({ ...person, email: e.target.value })
-                    }
-                  />
-                  <div
-                    tabIndex={0}
-                    onClick={handleSubmit}
-                    onKeyDown={handleSubmit}
-                    role="button"
-                    className={footerStyles.button}
-                  >
-                    <p>Sign Up</p>
-                  </div>
+            <Form action={MAILCHIMP_ACTION} method="post" target="_blank">
+              <div className={footerStyles.newsletter}>
+                <Form.Control
+                  size="sm"
+                  className={footerStyles.input}
+                  type="text"
+                  name="FNAME"
+                  autoComplete="given-name"
+                  aria-label="First name"
+                  placeholder={"First Name"}
+                />
+                <Form.Control
+                  size="sm"
+                  className={footerStyles.input}
+                  type="text"
+                  name="LNAME"
+                  autoComplete="family-name"
+                  aria-label="Last name"
+                  placeholder={"Last Name"}
+                />
+                <Form.Control
+                  size="sm"
+                  className={footerStyles.input}
+                  type="email"
+                  name="EMAIL"
+                  autoComplete="email"
+                  aria-label="Email"
+                  placeholder={"Enter email..."}
+                  required
+                />
+                <div aria-hidden="true" className={footerStyles.honeypot}>
+                  <input type="text" name={MAILCHIMP_HONEYPOT} tabIndex={-1} defaultValue="" />
                 </div>
-                <p
-                  className={footerStyles.message}
-                  dangerouslySetInnerHTML={{ __html: person.message }}
-                ></p>
-              </Form.Group>
+                <button type="submit" className={footerStyles.button}>
+                  <p>Sign Up</p>
+                </button>
+              </div>
             </Form>
           </div>
         </div>
