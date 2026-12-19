@@ -147,11 +147,6 @@ const Header = () => {
                     </Link>
                   </NavDropdown.Item>
                   <NavDropdown.Item className={styles.dropdownItem}>
-                    <Link style={{ color: "#000" }} to="/technology#pricing">
-                      Pricing
-                    </Link>
-                  </NavDropdown.Item>
-                  <NavDropdown.Item className={styles.dropdownItem}>
                     <Link
                       style={{ color: "#000" }}
                       to="/technology#request-demo"
