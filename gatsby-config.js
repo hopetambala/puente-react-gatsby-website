@@ -71,12 +71,5 @@ module.exports = {
         // contentfulConfig,
       },
     },
-    {
-      resolve: "gatsby-plugin-mailchimp",
-      options: {
-        endpoint:
-          "https://puente-dr.us18.list-manage.com/subscribe/post?u=a315d09ff9101146e276cb12a&amp;id=af3190932c", // add your MC list endpoint here; see instructions below
-      },
-    },
   ],
 };

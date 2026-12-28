@@ -7,6 +7,7 @@ import {
 
 // Component Imports
 import Layout from "../../components/layout"
+import GivebutterEmbed from "../../components/GivebutterEmbed"
 
 // Style Imports
 import * as donateStyles from "./index.module.scss"
@@ -68,7 +69,7 @@ const DonatePage = () => {
               <img alt={data.contentfulDonationPage.logo.title} src={`${data.contentfulDonationPage.logoMonthly.file.url}?h=1000`} fluid />
               <div className={donateStyles.body}>
                 <div className={donateStyles.donateSection}>
-                  <iframe title="donate" src="https://givebutter.com/embed/c/yuDENI" className={donateStyles.donateForm} name="givebutter" frameborder="0" scrolling="no" seamless allowpaymentrequest />
+                  <GivebutterEmbed title="donate" src="https://givebutter.com/embed/c/yuDENI" className={donateStyles.donateForm} />
                 </div>
                 <div className={donateStyles.title}>
                   <div className={donateStyles.content} dangerouslySetInnerHTML={{
