@@ -1,0 +1,21 @@
+.request-form {
+  width: 50%;
+}
+
+.help {
+  margin-bottom: 1rem;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.status {
+  margin: 1rem 0 0;
+}
+
+@media (max-width: 768px) {
+  .request-form {
+    width: 100%;
+  }
+}
