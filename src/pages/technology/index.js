@@ -5,10 +5,9 @@ import {
   useStaticQuery,
 } from "gatsby"
 
-import { Form, Button }  from 'react-bootstrap'
-
 // Component Imports
 import Layout from "../../components/layout"
+import RequestDemoForm from "../../components/RequestDemoForm"
 import dataAnimation from '../../animations/data.json'
 
 // Styles Import
@@ -265,23 +264,7 @@ const TechnologyPage = () => {
         </div>
         <div id="request-demo" className={styles.demo}>
           <h2>Request a Demo</h2>
-          <Form className={styles.requestForm}>
-            <Form.Group controlId="formBasicEmail">
-              <Form.Label>Name</Form.Label>
-              <Form.Control type="text" placeholder="Name..." />
-            </Form.Group>
-            <Form.Group controlId="formBasicPassword">
-              <Form.Label>Email</Form.Label>
-              <Form.Control type="email" placeholder="Email..." />
-            </Form.Group>
-            <Form.Group controlId="formBasicPassword">
-              <Form.Label>What can we do for you?</Form.Label>
-              <Form.Control as="textarea" rows="4" placeholder="Message..." />
-            </Form.Group>
-            <Button variant="primary" type="submit">
-              Submit
-            </Button>
-          </Form>
+          <RequestDemoForm />
         </div>
       </div>
     </Layout>
