@@ -71,7 +71,8 @@
     "contentful:migrate-entries": "node contentful/migrate-entries.mjs",
     "contentful:delete-types": "node contentful/delete-types.mjs",
     "contentful:apply-health-edits": "node contentful/apply-health-edits.mjs",
-    "contentful:apply-privacy-policy": "node contentful/apply-privacy-policy.mjs"
+    "contentful:apply-privacy-policy": "node contentful/apply-privacy-policy.mjs",
+    "contentful:apply-support-claim": "node contentful/apply-support-claim.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
