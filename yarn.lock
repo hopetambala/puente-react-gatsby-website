@@ -12170,10 +12170,10 @@ strtok3@^6.2.4:
     "@tokenizer/token" "^0.3.0"
     peek-readable "^4.1.0"
 
-style-dictionary-dlite-tokens@^0.3.10:
-  version "0.3.10"
-  resolved "https://registry.yarnpkg.com/style-dictionary-dlite-tokens/-/style-dictionary-dlite-tokens-0.3.10.tgz#4b0d48b3231d1b5cc0ee382a9500ed9d79e80080"
-  integrity sha512-+H8QZftCo2NEs09WC3WA+WBxg+HzD3oATk8uSlYTwTqIxX3v2KNTUIAds6HV0XbHDCz1LRYf++g2hl91/2Z4lg==
+style-dictionary-dlite-tokens@^0.6.1:
+  version "0.6.1"
+  resolved "https://registry.yarnpkg.com/style-dictionary-dlite-tokens/-/style-dictionary-dlite-tokens-0.6.1.tgz#76e246b9780ae5b9c28f7e2e78629242e46c2de3"
+  integrity sha512-IUebOSWTKmpEcn6BqxD4JWarMNAEpdmNoYlrJvZfgsHiEoNEgZAB9yrJ5JeO0y2SwTEUfJb+I9dUdv1LjdBPjg==
 
 style-loader@^2.0.0:
   version "2.0.0"

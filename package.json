@@ -40,7 +40,7 @@
     "react-icons-kit": "2.0.0",
     "react-player": "2.13.0",
     "sass": "^1.69.0",
-    "style-dictionary-dlite-tokens": "^0.3.10"
+    "style-dictionary-dlite-tokens": "^0.6.1"
   },
   "keywords": [
     "gatsby",
