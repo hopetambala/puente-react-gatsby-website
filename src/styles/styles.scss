@@ -25,6 +25,24 @@ $off-white: #F7F7F7;
 $yellow: #FFE680;
 $blue: #3D80FC;
 
+// Roboto, Puente's typeface: the files dlite ships. Declared here rather than
+// through dlite's fonts.css so text shows while they load (font-display: swap).
+@each $weight, $file in (400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold") {
+  @font-face {
+    font-family: "Roboto";
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("~style-dictionary-dlite-tokens/web/puente/fonts/Roboto-#{$file}.woff2") format("woff2");
+  }
+}
+
+// components/carousel imports bootstrap.min.css after this file, and its `body`
+// rule names system fonts first. The extra `html` keeps Roboto ahead of it.
+html body {
+  font-family: $font;
+}
+
 /* Reset provided by https://github.com/gatsbyjs/gatsby-starter-blog via MIT license */
 
 html {

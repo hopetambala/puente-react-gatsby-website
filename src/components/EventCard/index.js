@@ -6,7 +6,11 @@ const EventCard = ({ event }) => {
   // SSR-safe HTML stripping using regex (document is not available at build time)
   const stripHtml = (html) => {
     if (!html) return ""
-    return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
+    return html
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+      .replace(/\s+/g, " ")
+      .trim()
   }
 
   const description = event.pageText?.childMarkdownRemark?.html

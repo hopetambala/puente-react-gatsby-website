@@ -8,7 +8,10 @@ const EventsPage = () => {
   const data = useStaticQuery(
     graphql`
       query {
-        allContentfulEventPage(sort: { createdAt: DESC }) {
+        allContentfulEventPage(
+          filter: { node_locale: { eq: "en-US" } }
+          sort: { createdAt: DESC }
+        ) {
           nodes {
             id
             title
