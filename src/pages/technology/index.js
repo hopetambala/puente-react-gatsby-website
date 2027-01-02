@@ -263,7 +263,7 @@ const TechnologyPage = () => {
           </div>
         </div>
         <div id="request-demo" className={styles.demo}>
-          <h2>Request a Demo</h2>
+          <h2>Work with us</h2>
           <RequestDemoForm />
         </div>
       </div>

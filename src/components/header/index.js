@@ -151,7 +151,7 @@ const Header = () => {
                       style={{ color: "#000" }}
                       to="/technology#request-demo"
                     >
-                      Request a Demo
+                      Work with us
                     </Link>
                   </NavDropdown.Item>
                 </NavDropdown>

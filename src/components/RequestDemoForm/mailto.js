@@ -1,7 +1,7 @@
 export const CONTACT_EMAIL = "info@puente-dr.org"
 
 export const buildDemoMailto = ({ name, email, message }) => {
-  const subject = `Demo request from ${name.trim()}`
+  const subject = `Website message from ${name.trim()}`
   const body = [
     message.trim().replace(/\r?\n/g, "\r\n"),
     "",
