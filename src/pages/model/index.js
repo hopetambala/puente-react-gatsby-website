@@ -120,8 +120,8 @@ const ModelPage = () => {
               />
               <h3>Puente Health</h3>
               <p>
-                Ongoing health programs in Constanza — monthly home visits, mobile clinics, and
-                maternal care — bringing consistent support to underserved families.
+                Ongoing health programs in Constanza: monthly home visits, mobile clinics and
+                maternal care for local families.
               </p>
               <Link to="/model/health/" className={styles.exploreLink}>
                 Learn More →
